@@ -46,8 +46,8 @@ public class Main {
             public void addCorsMappings(CorsRegistry registry) {
                 if (!origin.isEmpty()) {
                     registry.addMapping("/api/**").allowedOrigins(origin)
-                            .allowedMethods("GET", "POST", "PUT", "OPTIONS")
-                            .allowedHeaders("Authorization", "Content-Type").exposedHeaders("Location");
+                            .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                            .allowedHeaders("Authorization", "Content-Type", "Idempotency-Key").exposedHeaders("Location");
                 }
             }
         };

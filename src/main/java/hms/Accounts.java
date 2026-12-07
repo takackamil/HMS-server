@@ -26,7 +26,7 @@ import java.util.Set;
 
 @Component
 final class Accounts {
-    enum Role { ADMIN, DOCTOR, NME, PATIENT }
+    enum Role { ADMIN, DOCTOR, NME, PATIENT, RECEPTION }
 
     // The subquery keeps each user and their role set in the same SQL snapshot.
     private static final String USER_FIELDS = "u.id, u.email, u.display_name, " +
@@ -306,7 +306,7 @@ final class Accounts {
         return passwordHash(password, salt);
     }
 
-    private static String digest(String token) {
+    static String digest(String token) {
         try {
             byte[] hash = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.US_ASCII));
             return Base64.getUrlEncoder().withoutPadding().encodeToString(hash);
